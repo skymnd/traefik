@@ -18,7 +18,7 @@ jobs:
       deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/md/traefik.git' }}
       deploy_branch: main
       deploy_user: deploy
-      health_urls: http://${{ vars.DEPLOY_HOST }}/ping
+      health_urls: http://${{ vars.DEPLOY_HOST }}:8080/ping
       health_delay: 45
       rollback_service: traefik
     secrets:
