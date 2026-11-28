@@ -1,0 +1,26 @@
+name: Deploy Traefik VM
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 0'
+
+concurrency:
+  group: traefik-vm-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: home/ansible/.gitea/workflows/deploy.yml@main
+    with:
+      deploy_host: ${{ vars.DEPLOY_HOST }}
+      deploy_path: /home/md/traefik
+      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/md/traefik.git' }}
+      deploy_branch: main
+      deploy_user: deploy
+      health_urls: https://traefik.{HOMELAB_DOMAIN}/ping
+      health_delay: 45
+      rollback_service: traefik
+    secrets:
+      ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
+      deploy_known_hosts: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
