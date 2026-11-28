@@ -23,4 +23,5 @@ jobs:
       rollback_service: traefik
     secrets:
       ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
+      ssh_private_key_passphrase: ${{ secrets.SSH_PRIVATE_KEY_PASSPHRASE }}
       deploy_known_hosts: ${{ secrets.DEPLOY_KNOWN_HOSTS }}

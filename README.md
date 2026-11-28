@@ -30,6 +30,7 @@ prunes unused Docker images.
 Configure these Gitea repository secrets:
 
 - `SSH_PRIVATE_KEY`: private key authorized to SSH to the VM.
+- `SSH_PRIVATE_KEY_PASSPHRASE`: passphrase for the private key, if it is encrypted.
 - `DEPLOY_KNOWN_HOSTS`: the VM's verified `known_hosts` entry.
 
 Configure these Gitea repository variables:
