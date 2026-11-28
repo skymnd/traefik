@@ -46,10 +46,6 @@ after starting Compose, then polls
 Traefik's built-in ping endpoint. The workflow asks the playbook to capture
 only the `traefik` Compose service for rollback.
 
-Before automated deployments, run the setup script on the VM with the
-deployment directory so it is owned by `deploy`, for example:
-`sudo ./setup-deploy-user.sh /path/to/gitea-deploy.pub /home/md/traefik`.
-
 On a failed deployment or health check, the playbook checks out the previous
 Git revision and starts the previously running containers using their captured
 image IDs. Unused images are pruned only after all health checks succeed. This
