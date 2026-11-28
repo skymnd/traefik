@@ -18,6 +18,39 @@ before being able to access services with the new domain,
 you still need to update your DNS to point the domain
 name to the traefik instance.
 
+## Automated deployment
+
+The Gitea Actions workflow in `.gitea/workflows/deploy.yml` runs once per week
+and can also be started manually. It calls the reusable workflow and
+playbook in the central `ansible` repository. The playbook connects to the
+VM over SSH, applies package upgrades, updates this repository,
+pulls and starts the Compose services, checks Traefik's `/ping` endpoint, then
+prunes unused Docker images.
+
+Configure these Gitea repository secrets:
+
+- `SSH_PRIVATE_KEY`: private key authorized to SSH to the VM.
+- `DEPLOY_KNOWN_HOSTS`: the VM's verified `known_hosts` entry.
+
+Configure these Gitea repository variables:
+
+- `DEPLOY_HOST`: VM hostname or IP address.
+- `DEPLOY_REPOSITORY`: optional Git clone URL override. By default the workflow
+  builds the Gitea URL using `HOMELAB_DOMAIN` from `/home/md/traefik/.env`.
+
+The central playbook connects as `deploy`, uses `/home/md/traefik`, and deploys
+`main`. It reads `HOMELAB_DOMAIN` from `/home/md/traefik/.env`, waits 45 seconds
+after starting Compose, then polls
+`https://traefik.<HOMELAB_DOMAIN>/ping`. The Compose configuration enables
+Traefik's built-in ping endpoint. The workflow asks the playbook to capture
+only the `traefik` Compose service for rollback.
+
+On a failed deployment or health check, the playbook checks out the previous
+Git revision and starts the previously running containers using their captured
+image IDs. Unused images are pruned only after all health checks succeed. This
+protects the running container versions during rollback, while persistent data
+changes made by an application remain the application's responsibility.
+
 ## File Provider
 
 A cool feature of traefik is that by using tags it can
