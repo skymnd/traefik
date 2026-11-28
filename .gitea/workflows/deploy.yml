@@ -15,7 +15,7 @@ jobs:
     with:
       deploy_host: ${{ vars.DEPLOY_HOST }}
       deploy_path: /home/md/traefik
-      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/md/traefik.git' }}
+      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/home/traefik.git' }}
       deploy_branch: main
       deploy_user: deploy
       health_urls: http://${{ vars.DEPLOY_HOST }}:8080/ping
